@@ -1,0 +1,53 @@
+mesa-repro demo: record a run, then check that it replays.
+mesa 4.0.0a3.dev (ab5911d), python 3.12.16, numpy 2.5.5
+
+[1/6] record wolf-sheep, 100 steps, seed 42
+      wrote runs/wolf-sheep-42/run.json and trace.csv
+
+[2/6] replay it unchanged
+run      WolfSheep (WolfSheepScenario), 100 steps requested
+recorded 2026-12-23T09:23:02+05:30 on mesa 4.0.0a3.dev (ab5911d), python 3.12.16, numpy 2.5.5
+now      mesa 4.0.0a3.dev (ab5911d), python 3.12.16, numpy 2.5.5
+result   MATCH: 100 of 100 steps identical
+
+[3/6] replay it with one parameter changed (initial_sheep 100 -> 80)
+run      WolfSheep (WolfSheepScenario), 100 steps requested
+replay   initial_sheep=80 instead of 100
+recorded 2026-12-23T09:23:02+05:30 on mesa 4.0.0a3.dev (ab5911d), python 3.12.16, numpy 2.5.5
+now      mesa 4.0.0a3.dev (ab5911d), python 3.12.16, numpy 2.5.5
+result   DIFFERS at step 1 (time 1.0), column agents: recorded 542 replayed 526
+         the first step already differs
+
+[4/6] replay it with a different seed (42 -> 7)
+run      WolfSheep (WolfSheepScenario), 100 steps requested
+replay   seed 7 instead of 42
+recorded 2026-12-23T09:23:02+05:30 on mesa 4.0.0a3.dev (ab5911d), python 3.12.16, numpy 2.5.5
+now      mesa 4.0.0a3.dev (ab5911d), python 3.12.16, numpy 2.5.5
+result   DIFFERS at step 1 (time 1.0), column agents: recorded 542 replayed 543
+         the first step already differs
+
+[5/6] replay after a one line change to the model, then put the line back
+run      WolfSheep (WolfSheepScenario), 100 steps requested
+replay   grass regrows one step later
+recorded 2026-12-23T09:23:02+05:30 on mesa 4.0.0a3.dev (ab5911d), python 3.12.16, numpy 2.5.5
+now      mesa 4.0.0a3.dev (ab5911d), python 3.12.16, numpy 2.5.5
+warning  the model source changed since this run was recorded (f94c6600bd969c06 -> 884d2f24a8b00152)
+warning  the scenario source changed since this run was recorded (f94c6600bd969c06 -> 884d2f24a8b00152)
+result   DIFFERS at step 31 (time 31.0), column state: recorded c0475e4e1fd33383a8286166a0bf0b67 replayed a0103041eaafc81a584824f946463f34
+         steps 1 to 30 were identical
+run      WolfSheep (WolfSheepScenario), 100 steps requested
+replay   the line is back
+recorded 2026-12-23T09:23:02+05:30 on mesa 4.0.0a3.dev (ab5911d), python 3.12.16, numpy 2.5.5
+now      mesa 4.0.0a3.dev (ab5911d), python 3.12.16, numpy 2.5.5
+result   MATCH: 100 of 100 steps identical
+
+[6/6] record a model that stops itself (schelling, 100 steps asked for)
+      wrote runs/schelling-42/run.json and trace.csv
+run      Schelling (SchellingScenario), 100 steps requested
+recorded 2026-12-23T09:23:06+05:30 on mesa 4.0.0a3.dev (ab5911d), python 3.12.16, numpy 2.5.5
+now      mesa 4.0.0a3.dev (ab5911d), python 3.12.16, numpy 2.5.5
+result   MATCH: 16 of 16 steps identical (the model stopped itself)
+
+summary
+  unchanged replays that matched: 3 of 3
+  changed runs that were caught:  3 of 3
